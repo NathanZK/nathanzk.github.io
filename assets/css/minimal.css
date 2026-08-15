@@ -979,6 +979,32 @@ li {
   margin: 0;
 }
 
+/* Demo Media */
+.project-demo {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.project-demo h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.demo-media {
+  margin-top: var(--space-md);
+}
+
+.demo-media img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gray-200);
+  box-shadow: var(--shadow-sm);
+}
+
 /* ==========================================================================
    Contact Section
    ========================================================================== */

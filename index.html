@@ -111,7 +111,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">Projects</h2>
-        <p class="section-subtitle">Personal project demonstrating distributed systems understanding</p>
+        <p class="section-subtitle">Personal projects demonstrating backend architecture, systems engineering, and cloud infrastructure</p>
       </div>
       
       <div class="projects-grid">
@@ -168,6 +168,54 @@
                   Open Dashboard
                 </a>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ChessEcho Project -->
+        <div class="project-card">
+          <div class="project-header">
+            <h3 class="project-title">ChessEcho</h3>
+            <div class="project-tech">
+              <span class="tech-tag">Kotlin</span>
+              <span class="tech-tag">Spring Boot</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Stockfish</span>
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Docker</span>
+            </div>
+          </div>
+          
+          <div class="project-content">
+            <p>
+              Most chess analysis tells you what you did wrong. ChessEcho tries to determine what you repeatedly do wrong. 
+              It analyzes Chess.com game histories to find recurring positions where a player repeatedly makes weaker decisions, 
+              then uses Stockfish to identify weaknesses and turns them into personalized interactive puzzles.
+            </p>
+            
+            <div class="project-features">
+              <h4>Key Implementation Details</h4>
+              <ul>
+                <li>Recurring-position detection with FEN-based deduplication, grouping transpositions across games</li>
+                <li>Selective Stockfish analysis only for positions reached repeatedly, with globally reusable cached analysis</li>
+                <li>Asynchronous game import and analysis as background jobs for scalability</li>
+                <li>Personalized weakness calculation from historical decisions: mistake frequency, evaluation loss, recency, and acceptable alternatives</li>
+                <li>Interactive personalized puzzle practice with targeted feedback when historical mistakes are repeated</li>
+              </ul>
+            </div>
+            
+            <div class="project-demo">
+              <h4>See it in action</h4>
+              <div class="demo-media">
+                <img src="assets/chessEcho_demo.gif" alt="ChessEcho demo showing interactive chessboard and personalized puzzle practice" />
+              </div>
+            </div>
+            
+            <div class="project-links">
+              <a href="https://github.com/NathanZK/chessEcho" class="btn btn-outline" target="_blank" rel="noopener">
+                View on GitHub
+              </a>
             </div>
           </div>
         </div>
