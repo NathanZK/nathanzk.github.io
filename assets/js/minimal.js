@@ -1,6 +1,6 @@
 // Page enhancements. Without JS the demo figures and the static FEN figure stay as written.
 
-// Figure A: replay plain from-to moves. No castling, en passant or promotion occurs in these two lines.
+// Replay plain from-to moves. No castling, en passant or promotion occurs in these two lines.
 const chess = {
   orders: [
     {
@@ -37,32 +37,6 @@ const chess = {
     return a === b;
   },
 };
-
-// Figure B: the queue's poll rules, free of DOM and clock.
-const queueSim = {
-  timeout: 6000,
-  max: 3,
-  start() {
-    return { queue: [2, 0, 0, 0, 0].map((deliveries, i) => ({ id: 'm' + (i + 1), deliveries, visibleAt: 0 })), dead: [] };
-  },
-  status(message, now) {
-    if (message.visibleAt > now) return 'held';
-    return message.deliveries >= queueSim.max ? 'spent' : 'visible';
-  },
-  poll(state, now) {
-    const moved = state.queue.filter((m) => queueSim.status(m, now) === 'spent');
-    const waiting = state.queue.filter((m) => !moved.includes(m));
-    const next = waiting.find((m) => queueSim.status(m, now) === 'visible');
-    const taken = next && { ...next, deliveries: next.deliveries + 1, visibleAt: now + queueSim.timeout };
-    const queue = waiting.map((m) => (m === next ? taken : m));
-    return { state: { queue, dead: [...state.dead, ...moved] }, moved, taken };
-  },
-  remove(state, id) {
-    return { ...state, queue: state.queue.filter((m) => m.id !== id) };
-  },
-};
-
-if (typeof module !== 'undefined') module.exports = { chess, queueSim };
 
 function el(tag, attrs, ...children) {
   const svg = ['svg', 'rect', 'use'].includes(tag);
@@ -153,83 +127,6 @@ function boardFigure() {
   show(last);
 }
 
-function queueFigure() {
-  const article = [...document.querySelectorAll('#projects article')].find((a) => a.querySelector('h3').textContent === 'Simple MQ');
-  if (!article) return;
-  let state;
-  let rows;
-  let timer = null;
-  const body = el('tbody');
-  const dead = el('ul');
-  const status = el('p', { class: 'status', 'aria-live': 'polite' });
-  const poll = button('Poll', () => {
-    const { state: after, moved, taken } = queueSim.poll(state, Date.now());
-    state = after;
-    const said = moved.map((m) => `${m.id} moved to the dead-letter list.`);
-    said.push(taken ? `${taken.id} delivered, ${taken.deliveries} of ${queueSim.max}.` : 'No message is available.');
-    status.textContent = 'Polled: ' + said.join(' ');
-    update();
-  });
-  poll.classList.add('primary');
-  const reset = button('Reset', () => { build(); status.textContent = 'Reset to the start.'; });
-
-  function build() {
-    state = queueSim.start();
-    rows = new Map(state.queue.map(({ id }) => {
-      const text = el('span');
-      const fill = el('span');
-      const bar = el('span', { class: 'bar', 'aria-hidden': 'true' }, fill);
-      const deliveries = el('td');
-      const remove = button('Delete', () => {
-        state = queueSim.remove(state, id);
-        status.textContent = `${id} deleted: the consumer finished.`;
-        poll.focus();
-        update();
-      });
-      remove.setAttribute('aria-label', 'Delete ' + id);
-      const tr = el('tr', null, el('th', { scope: 'row' }, id), el('td', null, text, bar), deliveries, el('td', null, remove));
-      return [id, { tr, text, bar, fill, deliveries, remove }];
-    }));
-    body.replaceChildren(...[...rows.values()].map((row) => row.tr));
-    update();
-  }
-
-  // Rows are updated in place, so keyboard focus survives the countdown.
-  function update() {
-    const now = Date.now();
-    rows.forEach((row, id) => {
-      const message = state.queue.find((m) => m.id === id);
-      if (!message) { row.tr.remove(); return; }
-      const kind = queueSim.status(message, now);
-      const left = message.visibleAt - now;
-      row.tr.className = kind;
-      row.text.textContent = { held: `Held, ${Math.ceil(left / 1000)} s`, spent: 'Out of attempts, waiting for a poll', visible: 'Visible' }[kind];
-      row.deliveries.textContent = `${message.deliveries} of ${queueSim.max}`;
-      row.bar.hidden = kind !== 'held';
-      row.fill.style.width = kind === 'held' ? (left / queueSim.timeout) * 100 + '%' : '100%';
-      if (kind !== 'held' && row.remove === document.activeElement) poll.focus();
-      row.remove.hidden = kind !== 'held';
-    });
-    const letters = state.dead.map((m) => el('li', null, `${m.id}, ${m.deliveries} of ${queueSim.max}`));
-    dead.replaceChildren(...(letters.length ? letters : [el('li', { class: 'none' }, 'Empty')]));
-    const held = state.queue.some((m) => queueSim.status(m, now) === 'held');
-    if (held && !timer) timer = setInterval(update, 250);
-    if (!held && timer) { clearInterval(timer); timer = null; }
-  }
-
-  const head = el('tr', null, ...['Message', 'State', 'Deliveries', 'Action'].map((name) => el('th', { scope: 'col' }, name)));
-  article.querySelector('.built').after(el('figure', { class: 'sim queue wide' },
-    el('figcaption', null, "A simulation of the queue's rules, not a live connection."),
-    el('p', { class: 'settings' }, `Visibility timeout ${queueSim.timeout / 1000} s, at most ${queueSim.max} deliveries.`),
-    el('div', { class: 'controls' }, poll, reset),
-    status,
-    el('div', { class: 'lists' },
-      el('table', null, el('thead', null, head), body),
-      el('div', { class: 'dead' }, el('p', null, 'Dead-letter list'), dead))));
-  build();
-  status.textContent = 'Poll to deliver the oldest message. m1 has one delivery left.';
-}
-
 // Upgrades the four stacked demo figures to ARIA tabs.
 function demoTabs() {
   const demo = document.querySelector('.demo');
@@ -278,5 +175,4 @@ function demoTabs() {
 if (typeof document !== 'undefined') {
   demoTabs();
   boardFigure();
-  queueFigure();
 }
