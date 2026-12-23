@@ -4,439 +4,302 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nathan Kebede - Backend/Platform Engineer</title>
-  <meta name="description" content="Backend software engineer specializing in distributed systems, cloud infrastructure, and operational reliability. AWS experience with S3 metering and microservices.">
-  <meta name="keywords" content="backend engineer, platform engineer, distributed systems, cloud infrastructure, AWS, microservices, Java, Kotlin">
-  
-  <!-- Preload critical resources -->
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style">
-  <link rel="preload" href="assets/css/minimal.css" as="style">
-  
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  
-  <!-- CSS -->
+  <meta name="description" content="Backend software engineer working on distributed systems, cloud infrastructure and operational reliability. AWS experience with S3 metering and microservices.">
+  <meta property="og:title" content="Nathan Kebede - Backend/Platform Engineer">
+  <meta property="og:description" content="Backend software engineer working on distributed systems, cloud infrastructure and operational reliability. AWS experience with S3 metering and microservices.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#12382a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- print/onload: a slow font server must not hold back the page -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/minimal.css">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="assets/img/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="assets/js/minimal.js" defer></script>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="nav" role="navigation" aria-label="Main navigation">
-    <div class="nav-container">
-      <div class="nav-logo">
-        <a href="#home" class="nav-link">NK</a>
-      </div>
-      <ul class="nav-menu" role="list">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
-      <div class="nav-social">
-        <a href="https://www.linkedin.com/in/nathanzk/" aria-label="LinkedIn" class="social-link">LinkedIn</a>
-        <a href="https://github.com/NathanZK" aria-label="GitHub" class="social-link">GitHub</a>
-      </div>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <h1 class="hero-title">
-        <span class="hero-name">Nathan Kebede</span>
-        <span class="hero-role">Backend/Platform Engineer</span>
-      </h1>
-      <p class="hero-subtitle">
-        I work on distributed backend systems with a focus on reliability, observability, and production operations. At AWS, I contributed to S3 metering systems by building a pre-production environment, implementing scheduling and debugging capabilities, and improving operational workflows and incident response.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View Projects</a>
-        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-      </div>
-    </div>
-    <div class="hero-scroll">
-      <span class="scroll-text">Scroll</span>
-      <div class="scroll-arrow"></div>
-    </div>
-  </section>
+  <header>
+    <nav aria-label="Main">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-  <!-- About Section -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">About</h2>
-        <p class="section-subtitle">Backend software engineer with focus on distributed systems and operational reliability</p>
-      </div>
-      <div class="about-grid">
-        <div class="about-content">
-          <p>
-            Backend / platform engineer focused on distributed systems, cloud infrastructure, and operational reliability.
-            I work on backend systems with an emphasis on how they behave in production—how they are deployed, observed, and debugged when things go wrong. My interests are in building systems that are reliable, understandable, and resilient under real-world conditions.
-          </p>
-          <p>
-            At Amazon Web Services (S3), I contributed to metering systems by building a pre-production stage for a core service, implementing job scheduling logic, and improving debugging and operational workflows. I participated in on-call rotations and worked on reducing operational overhead through better tooling and observability.
-          </p>
-          <p>
-            Previously at A2SV, I built backend APIs for AI-powered platforms using Python and FastAPI, integrating LLMs and supporting growth from 110 to 1,700 users.
-          </p>
-          <div class="about-highlights">
-            <div class="highlight-item">
-              <h3>Technical Stack</h3>
-              <p>Java, Kotlin, Python<br>AWS (Lambda, S3, IAM, SQS)<br>PostgreSQL, Docker, REST APIs</p>
-            </div>
-            <div class="highlight-item">
-              <h3>Location</h3>
-              <p>Berlin, Germany<br>Addis Ababa, Ethiopia</p>
-            </div>
-            <div class="highlight-item">
-              <h3>Focus Areas</h3>
-              <p>Distributed Systems<br>Cloud Architecture<br>System Design Tradeoffs</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main id="main">
+    <section id="home">
+      <h1>Nathan <span>Kebede</span></h1>
+      <p class="role">Backend/Platform Engineer</p>
+      <p class="lede">I work on distributed backend systems with a focus on reliability, observability, and production operations.</p>
+      <p class="muted">At AWS, I contributed to S3 metering systems by building a pre-production environment, implementing scheduling and debugging capabilities, and improving operational workflows and incident response.</p>
+    </section>
 
-  <!-- Featured Project Section -->
-  <section id="projects" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Projects</h2>
-        <p class="section-subtitle">Personal projects demonstrating backend architecture, systems engineering, and cloud infrastructure</p>
+    <section id="about" class="row">
+      <h2>About</h2>
+      <div>
+        <p>I work on backend systems with an emphasis on how they behave in <span class="nowrap">production—how</span> they are deployed, observed, and debugged when things go wrong. My interests are in building systems that are reliable, understandable, and resilient under real-world conditions.</p>
+        <p>At Amazon Web Services (S3), I contributed to metering systems by building a pre-production stage for a core service, implementing job scheduling logic, and improving debugging and operational workflows. I participated in on-call rotations and worked on reducing operational overhead through better tooling and observability.</p>
+        <p>Previously at A2SV, I built backend APIs for AI-powered platforms using Python and FastAPI, integrating LLMs and supporting growth from 110 to 1,100 users.</p>
       </div>
-      
-      <div class="projects-grid">
-        <!-- Message Queue Project -->
-        <div class="project-card">
-          <div class="project-header">
-            <h3 class="project-title">Simple MQ</h3>
-            <div class="project-tech">
-              <span class="tech-tag">Kotlin</span>
-              <span class="tech-tag">Spring Boot</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">Docker</span>
-              <span class="tech-tag">Terraform</span>
-              <span class="tech-tag">Grafana</span>
-            </div>
-          </div>
-          
-          <div class="project-content">
-            <p>
-              SQS-inspired message queue built with Spring Boot, PostgreSQL, and Docker. 
-              Features at-least-once delivery, visibility timeouts, and DLQ routing with real-time Grafana monitoring.
-              Built to understand distributed systems tradeoffs and operational concerns.
-            </p>
-            
-            <div class="project-features">
-              <h4>Key Implementation Details</h4>
+    </section>
+
+    <section id="experience" class="row">
+    <h2>Experience</h2>
+      <div>
+        <p class="muted">Backend engineering roles in distributed systems and cloud infrastructure</p>
+        <article class="job wide row">
+          <p class="date">Dec 2024 - May 2025</p>
+          <h3>Software Dev Engineer</h3>
+          <p class="company">Amazon Web Services (AWS)</p>
+          <p class="location">Berlin, Germany · On-site</p>
+
+          <div class="groups">
+            <div>
+              <h4>S3 Express One Zone Metering</h4>
               <ul>
-                <li>PostgreSQL with SKIP LOCKED for concurrent consumers</li>
-                <li>Poll-time DLQ routing vs background workers</li>
-                <li>Composite index strategy for query performance</li>
-                <li>Free-tier infrastructure with Terraform</li>
+                <li>Built Pre-Production stage for microservice in metering workflow</li>
+                <li>Authored design documents detailing system flow and service integration</li>
+                <li>Implemented core features in Java and Kotlin with comprehensive unit tests</li>
+                <li>Implemented job scheduling logic for approval workflows</li>
+                <li>Owned complete service lifecycle including operational support and incident response</li>
               </ul>
             </div>
-            
-            <div class="project-links">
-              <a href="https://github.com/NathanZK/simple-mq" class="btn btn-outline" target="_blank" rel="noopener">
-                View on GitHub
-              </a>
-            </div>
-            
-            <div class="project-dashboard">
-              <h4>Live Monitoring</h4>
-              <p>
-                Real-time monitoring dashboard implemented with Grafana and Prometheus. Tracks the four golden signals 
-                of observability: latency (message processing times), traffic (messages/second), 
-                errors (failed operations), and saturation (queue depth, resource utilization).
-              </p>
-              <p>
-                Provides operational insights into system performance, queue health, and consumer behavior 
-                for proactive issue detection and capacity planning.
-              </p>
-              <div class="dashboard-link">
-                <a href="https://nathanzk.grafana.net/public-dashboards/61234e232e854734bd240e7a5b0cb00b" class="btn btn-secondary" target="_blank" rel="noopener">
-                  Open Dashboard
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <!-- ChessEcho Project -->
-        <div class="project-card">
-          <div class="project-header">
-            <h3 class="project-title">ChessEcho</h3>
-            <div class="project-tech">
-              <span class="tech-tag">Kotlin</span>
-              <span class="tech-tag">Spring Boot</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">Stockfish</span>
-              <span class="tech-tag">Next.js</span>
-              <span class="tech-tag">TypeScript</span>
-              <span class="tech-tag">Docker</span>
-            </div>
-          </div>
-          
-          <div class="project-content">
-            <p>
-              Most chess analysis tells you what you did wrong. ChessEcho tries to determine what you repeatedly do wrong. 
-              It analyzes Chess.com game histories to find recurring positions where a player repeatedly makes weaker decisions, 
-              then uses Stockfish to identify weaknesses and turns them into personalized interactive puzzles.
-            </p>
-            
-            <div class="project-features">
-              <h4>Key Implementation Details</h4>
+            <div>
+              <h4>Operational Improvements</h4>
               <ul>
-                <li>Recurring-position detection with FEN-based deduplication, grouping transpositions across games</li>
-                <li>Selective Stockfish analysis only for positions reached repeatedly, with globally reusable cached analysis</li>
-                <li>Asynchronous game import and analysis as background jobs for scalability</li>
-                <li>Personalized weakness calculation from historical decisions: mistake frequency, evaluation loss, recency, and acceptable alternatives</li>
-                <li>Interactive personalized puzzle practice with targeted feedback when historical mistakes are repeated</li>
+                <li>Participated in on-call responsibilities for S3 XOZ metering and S3 Intelligent-Tiering</li>
+                <li>Helped reduce operational workload through automation and process improvements</li>
               </ul>
             </div>
-            
-            <div class="project-demo">
-              <h4>See it in action</h4>
-              <div class="demo-media">
-                <img src="assets/chessEcho_demo.gif" alt="ChessEcho demo showing interactive chessboard and personalized puzzle practice" />
-              </div>
-            </div>
-            
-            <div class="project-links">
-              <a href="https://github.com/NathanZK/chessEcho" class="btn btn-outline" target="_blank" rel="noopener">
-                View on GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Experience Section -->
-  <section id="experience" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Experience</h2>
-        <p class="section-subtitle">Backend engineering roles in distributed systems and cloud infrastructure</p>
-      </div>
-      
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">Dec 2024 - May 2025</div>
-          <div class="timeline-content">
-            <h3>Software Dev Engineer</h3>
-            <h4>Amazon Web Services (AWS)</h4>
-            <p class="timeline-location">Berlin, Germany · On-site</p>
-            
-            <div class="experience-highlights">
-              <div class="highlight">
-                <h5>S3 Express One Zone Metering</h5>
-                <ul>
-                  <li>Built Pre-Production stage for microservice in metering workflow</li>
-                  <li>Authored design documents detailing system flow and service integration</li>
-                  <li>Implemented core features in Java and Kotlin with comprehensive unit tests</li>
-                  <li>Implemented job scheduling logic for approval workflows</li>
-                  <li>Owned complete service lifecycle including operational support and incident response</li>
-                </ul>
-              </div>
-              
-              <div class="highlight">
-                <h5>Operational Improvements</h5>
-                <ul>
-                  <li>Participated in on-call responsibilities for S3 XOZ metering and S3 Intelligent-Tiering</li>
-                  <li>Helped reduce operational workload through automation and process improvements</li>
-                </ul>
-              </div>
-              
-              <div class="highlight">
-                <h5>Object Cleanup Lambda</h5>
-                <ul>
-                  <li>Designed and implemented Lambda functionality to remove stale canary objects</li>
-                  <li>Directly contributed to reduced operational overhead</li>
-                </ul>
-              </div>
-              
-              <div class="highlight">
-                <h5>Debug Mode Implementation</h5>
-                <ul>
-                  <li>Implemented debug mode in main metering calculation component with critical logging</li>
-                                  </ul>
-              </div>
+            <div>
+              <h4>Object Cleanup Lambda</h4>
+              <ul>
+                <li>Designed and implemented Lambda functionality to remove stale canary objects</li>
+                <li>Directly contributed to reduced operational overhead</li>
+              </ul>
             </div>
-          </div>
-        </div>
-        
-        <div class="timeline-item">
-          <div class="timeline-date">Oct 2023 - Sept 2024</div>
-          <div class="timeline-content">
-            <h3>Backend Developer</h3>
-            <h4>Africa to Silicon Valley (A2SV)</h4>
-            <p class="timeline-location">Addis Ababa, Ethiopia</p>
-            
-            <div class="experience-highlights">
-              <div class="highlight">
-                <h5>AI Platform Backend Engineering</h5>
-                <ul>
-                  <li>Built backend APIs using Python and FastAPI for AI-powered chat platform</li>
-                  <li>Integrated multiple LLMs: GPT-4, Gemini, Claude, Mistral, LLaMA</li>
-                  <li>Implemented image generation models: DALL-E 3, Stable Diffusion, Gemini Pro Vision</li>
-                  <li>Developed RAG pipelines using LangChain for document retrieval</li>
-                  <li>Scaled platform from 110 to 1700 users through backend optimizations</li>
-                </ul>
-              </div>
-              
-              <div class="highlight">
-                <h5>Technical Implementation</h5>
-                <ul>
-                  <li>RESTful API design and implementation with FastAPI</li>
-                  <li>Database optimization for concurrent user growth</li>
-                  <li>Docker containerization for development and deployment</li>
-                  <li>Collaboration with front-end and mobile teams for API integration</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-              </div>
-    </div>
-  </section>
 
-  <!-- Skills Section -->
-  <section id="skills" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Skills</h2>
-        <p class="section-subtitle">Technical expertise across backend engineering and distributed systems</p>
-      </div>
-      
-      <div class="skills-grid">
-        <div class="skill-category">
-          <h3>Backend Development</h3>
-          <div class="skill-items">
-            <div class="skill-item">REST APIs</div>
-            <div class="skill-item">FastAPI</div>
-            <div class="skill-item">Microservices</div>
-            <div class="skill-item">System Design</div>
-            <div class="skill-item">API Design</div>
+            <div>
+              <h4>Debug Mode Implementation</h4>
+              <ul>
+                <li>Implemented debug mode in main metering calculation component with critical logging</li>
+              </ul>
+            </div>
           </div>
-        </div>
-        
-        <div class="skill-category">
-          <h3>Programming Languages</h3>
-          <div class="skill-items">
-            <div class="skill-item">Java</div>
-            <div class="skill-item">Kotlin</div>
-            <div class="skill-item">Python</div>
-            <div class="skill-item">SQL</div>
-          </div>
-        </div>
-        
-        <div class="skill-category">
-          <h3>Cloud & Infrastructure</h3>
-          <div class="skill-items">
-            <div class="skill-item">AWS Services</div>
-            <div class="skill-item">Lambda</div>
-            <div class="skill-item">S3</div>
-            <div class="skill-item">IAM</div>
-            <div class="skill-item">SQS</div>
-          </div>
-        </div>
-        
-        <div class="skill-category">
-          <h3>Distributed Systems</h3>
-          <div class="skill-items">
-            <div class="skill-item">Message Queues</div>
-            <div class="skill-item">Concurrency</div>
-            <div class="skill-item">System Architecture</div>
-            <div class="skill-item">Scalability</div>
-            <div class="skill-item">Reliability</div>
-          </div>
-        </div>
-        
-        <div class="skill-category">
-          <h3>Databases & Storage</h3>
-          <div class="skill-items">
-            <div class="skill-item">PostgreSQL</div>
-            <div class="skill-item">MySQL</div>
-            <div class="skill-item">Database Design</div>
-          </div>
-        </div>
-        
-        <div class="skill-category">
-          <h3>DevOps & Tools</h3>
-          <div class="skill-items">
-            <div class="skill-item">Docker</div>
-            <div class="skill-item">Terraform</div>
-            <div class="skill-item">CI/CD</div>
-            <div class="skill-item">Git</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        </article>
 
-  <!-- Contact Section -->
-  <section id="contact" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Contact</h2>
-        <p class="section-subtitle">Backend engineering opportunities and distributed systems discussions</p>
-      </div>
-      
-      <div class="contact-content">
-        <div class="contact-info">
-          <h3>Get in Touch</h3>
-          <p>
-            Open to backend engineering roles, distributed systems challenges, and platform engineering opportunities. 
-            Focus on production systems, scalability, and operational reliability.
-          </p>
-          
-          <div class="contact-methods">
-            <div class="contact-method">
-              <h4>Email</h4>
-              <a href="mailto:nathanzelalem100@gmail.com">nathanzelalem100@gmail.com</a>
+        <article class="job wide row">
+          <p class="date">Oct 2023 - Sept 2024</p>
+          <h3>Backend Developer</h3>
+          <p class="company">Africa to Silicon Valley (A2SV)</p>
+          <p class="location">Addis Ababa, Ethiopia</p>
+
+          <div class="groups">
+            <div>
+              <h4>AI Platform Backend Engineering</h4>
+              <ul>
+                <li>Built APIs with Python, FastAPI and REST for AfroChat, an AI persona chatbot and image generation platform for the African community</li>
+                <li>Integrated LLMs (Gemini, Mistral, LLaMA, Claude, GPT-4), driving 7% of new messages</li>
+                <li>Integrated image models (DALL-E 3, Stable Diffusion, Gemini Pro Vision), driving 10% of new messages</li>
+                <li>Developed recommendation and discovery features to showcase personas (role-prompted bots)</li>
+                <li>Implemented RAG with LangChain and Unstructured, increasing tabular data retrieval efficiency from 25% to 80%</li>
+                <li>Developed an evaluator using GPT-3.5 and GPT-4 to track RAG progress</li>
+              </ul>
             </div>
-            
-            <div class="contact-method">
-              <h4>LinkedIn</h4>
-              <a href="https://www.linkedin.com/in/nathanzk/" target="_blank" rel="noopener">linkedin.com/in/nathanzk</a>
-            </div>
-            
-            <div class="contact-method">
-              <h4>GitHub</h4>
-              <a href="https://github.com/NathanZK" target="_blank" rel="noopener">github.com/NathanZK</a>
-            </div>
-            
-            <div class="contact-method">
-              <h4>Location</h4>
-              <p>Berlin, Germany / Addis Ababa, Ethiopia</p>
+
+            <div>
+              <h4>Technical Implementation</h4>
+              <ul>
+                <li>Worked with frontend and mobile teams on API design as AfroChat grew from 110 to 1,100 users and from 3,000 to 30,000 messages within seven months</li>
+                <li>Built the response page of the AfroChat Telegram mini app in Vue.js, which generated 33% of all messages for the "ask" feature across AfroChat platforms</li>
+                <li>Database optimization for concurrent user growth</li>
+                <li>Docker containerization for development and deployment</li>
+                <li>Took part in sprint planning, daily stand-ups and retrospectives, using Jira for tracking</li>
+              </ul>
             </div>
           </div>
-        </div>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2025 Nathan Kebede.</p>
-    </div>
+    <section id="projects" class="row">
+      <h2>Projects</h2>
+      <div>
+        <article>
+          <h3>ChessProbe</h3>
+          <p class="lede">Most chess analysis explains what went wrong in one game. ChessProbe looks for what keeps going wrong across all of them.</p>
+          <p>One blunder may be an accident. The same weak decision in the twentieth game is a habit. ChessProbe imports a player's Chess.com history, finds the positions they keep reaching, uses Stockfish to measure what their own moves cost there, and turns the costliest into practice.</p>
+          <p class="built">Built with Kotlin, Spring Boot, PostgreSQL, Stockfish, Next.js and TypeScript. <span class="links"><a href="https://github.com/NathanZK/ChessProbe">Source on GitHub</a></span></p>
+
+          <div class="demo wide">
+            <div class="step" id="step-practise">
+              <p class="step-name">Practise</p>
+              <figure>
+                <picture>
+                  <source media="(max-width: 47.99rem)" srcset="assets/chessprobe/practise-small.webp" width="784" height="980">
+                  <img src="assets/chessprobe/practise.webp" width="1600" height="836" loading="lazy" decoding="async" alt="ChessProbe practice screen showing the chessboard after Bf5 and a warning that Bf5 was played in 5 games, 7.96 pawns worse than the best move, and a suggestion to try a6.">
+                </picture>
+                <figcaption>The player repeats a move from their own games. ChessProbe recognises it: Bf5, played in five games, 7.96 pawns worse than the best move.</figcaption>
+              </figure>
+            </div>
+            <div class="step" id="step-find">
+              <p class="step-name">Find</p>
+              <figure>
+                <picture>
+                  <source media="(max-width: 47.99rem)" srcset="assets/chessprobe/find-small.webp" width="784" height="980">
+                  <img src="assets/chessprobe/find.webp" width="1600" height="836" loading="lazy" decoding="async" alt="Weakness Library cards, one per group of positions. The first is a dynamic group of 15 variations, with a representative board marked Blunder and a bar showing 75% played well and 25% blunder.">
+                </picture>
+                <figcaption>The Weakness Library groups recurring trouble, costliest first, and shows how often each group was played well.</figcaption>
+              </figure>
+            </div>
+            <div class="step" id="step-compare">
+              <p class="step-name">Compare</p>
+              <figure>
+                <picture>
+                  <source media="(max-width: 47.99rem)" srcset="assets/chessprobe/compare-small.webp" width="784" height="980">
+                  <img src="assets/chessprobe/compare.webp" width="1600" height="836" loading="lazy" decoding="async" alt="Related positions from one weakness side by side: boards outlined green and marked Played well next to a representative position outlined red and marked Blunder.">
+                </picture>
+                <figcaption>One weakness, fifteen related positions. Some are handled well, some are not.</figcaption>
+              </figure>
+            </div>
+            <div class="step" id="step-check">
+              <p class="step-name">Check</p>
+              <figure>
+                <picture>
+                  <source media="(max-width: 47.99rem)" srcset="assets/chessprobe/check-small.webp" width="784" height="980">
+                  <img src="assets/chessprobe/check.webp" width="1600" height="836" loading="lazy" decoding="async" alt="Progress page listing weaknesses with blunder rates before and after practice, such as 100% to 50%, each marked Too early to tell.">
+                </picture>
+                <figcaption>Progress compares games before and after practice, and says when there are too few to judge.</figcaption>
+              </figure>
+            </div>
+            <p class="credit">Screens from the current build, cropped, using sample games made up for the demo. Chess pieces by Cburnett (<a href="assets/chessprobe/chess-pieces-licence.txt">licence</a>)</p>
+          </div>
+
+          <div class="row wide">
+            <h4>What makes two positions the same</h4>
+            <div>
+              <p>Everything depends on recognising a position when it comes back. ChessProbe compares four things: the pieces, the side to move, castling rights and the en passant square. Move counters are ignored, so different move orders that reach the same board count as one decision. A lost castling right makes it a different one.</p>
+              <figure class="fen">
+                <span class="field"><span class="value">rnbqkb1r/<wbr>pp2pppp/<wbr>3p1n2/<wbr>8/<wbr>3NP3/<wbr>2N5/<wbr>PPP2PPP/<wbr>R1BQKB1R</span> <span class="label">pieces</span></span>
+                <span class="field"><span class="value">b</span> <span class="label">side to move</span></span>
+                <span class="field"><span class="value">KQkq</span> <span class="label">castling</span></span>
+                <span class="field"><span class="value">-</span> <span class="label">en passant</span></span>
+                <span class="field"><span class="value"><s>2 5</s></span> <span class="label">move counters, ignored</span></span>
+                <figcaption>The practice position above, before the player moves.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="row wide">
+            <h4>The engine is the expensive part</h4>
+            <div>
+              <p>Importing games never triggers a full analysis. That runs when the player asks, and across an account it covers only positions they have reached at least five times. Results are stored against the position, not the player, so the next person to reach it reuses the work.</p>
+            </div>
+          </div>
+          <div class="row wide">
+            <h4>Alike in shape, or alike in play</h4>
+            <div>
+              <p>Exact repeats miss positions that are only related. Structural groups compare pawn structure and piece placement. Dynamic groups compare how the engine expects play to continue. Both become a similarity graph, split into groups by the Leiden algorithm with a fixed seed, so the same input gives the same groups.</p>
+            </div>
+          </div>
+          <div class="row wide">
+            <h4>Practice is judged by later games</h4>
+            <div>
+              <p>Solving a puzzle proves little. Progress compares the player's error rate in real games before they first solved a position with the games since. With fewer than five games on either side, it says it is too early to tell.</p>
+            </div>
+          </div>
+          <div class="row wide">
+            <h4>Rules that name their tests</h4>
+            <div>
+              <p>The behaviour that must not break is written down as 13 invariants. Each lists the tests that check it, and says so where no test does. Mutation testing runs weekly to find tests that would pass even if the code were wrong.</p>
+            </div>
+          </div>
+          <div class="row wide">
+            <h4>Where it stands</h4>
+            <div>
+              <p>ChessProbe is a working MVP. It reads games from Chess.com only and is built for desktop screens. Queued analysis is held in memory, so a restart drops it. Evaluation loss is also not the same as weakness: a deliberate gambit can look like a bad habit, and that problem is still open.</p>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <h3>Simple MQ</h3>
+          <p class="lede">A message queue modelled on Amazon SQS, built to understand the tradeoffs behind one.</p>
+          <p>It offers at-least-once delivery, visibility timeouts and dead-letter routing on a single PostgreSQL database.</p>
+          <p class="built">Built with Kotlin, Spring Boot, PostgreSQL, Docker, Terraform and Grafana. <span class="links"><a href="https://github.com/NathanZK/simple-mq">Source on GitHub</a> · <a href="https://nathanzk.grafana.net/public-dashboards/61234e232e854734bd240e7a5b0cb00b">Live dashboard</a></span></p>
+
+          <div class="row wide">
+            <h4>PostgreSQL does the coordination</h4>
+            <div>
+              <p>Competing consumers claim messages with <code>FOR UPDATE SKIP LOCKED</code>, so they pass over each other's locked rows instead of waiting. No separate lock service is needed.</p>
+            </div>
+          </div>
+          <div class="row wide">
+            <h4>Dead letters move at poll time</h4>
+            <div>
+              <p>Messages that run out of attempts are moved when a consumer polls, not by a background worker. That is one less process to run. The cost is that nothing moves while nobody is polling.</p>
+            </div>
+          </div>
+          <div class="row wide">
+            <h4>An outage nobody noticed</h4>
+            <div>
+              <p>In April 2026 the server ran out of memory and the kernel killed the service. It took about two days to notice, because no alerts were set up. Memory is now capped, and a check that runs every five minutes raises an alert when it fails.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="row">
+      <h2>Skills</h2>
+      <dl>
+        <dt>Languages</dt>
+        <dd>Kotlin, Java, Python, TypeScript, SQL</dd>
+        <dt>Backend</dt>
+        <dd>Spring Boot, FastAPI, REST APIs, Microservices, Message queues, Job scheduling</dd>
+        <dt>Frontend</dt>
+        <dd>Next.js, Vue.js</dd>
+        <dt>Databases</dt>
+        <dd>PostgreSQL, DynamoDB</dd>
+        <dt>Cloud</dt>
+        <dd>AWS (S3, Lambda, CloudWatch, EventBridge, Athena, EMR), Google Cloud</dd>
+        <dt>Infrastructure</dt>
+        <dd>Docker, Terraform, GitHub Actions, Git</dd>
+        <dt>Operations</dt>
+        <dd>On-call, Incident response, Debugging, Grafana, Micrometer, k6</dd>
+        <dt>AI</dt>
+        <dd>LLM integration, RAG, LangChain, Unstructured, LLM evaluation</dd>
+        <dt>Testing</dt>
+        <dd>JUnit, Testcontainers, Playwright, Mutation testing</dd>
+      </dl>
+    </section>
+
+    <section id="contact" class="row">
+      <h2>Contact</h2>
+      <div>
+        <p>Open to backend engineering roles, distributed systems challenges, and platform engineering opportunities.</p>
+        <dl>
+          <dt>Email</dt>
+          <dd><a href="mailto:nathanzelalem100@gmail.com">nathanzelalem100@gmail.com</a></dd>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/nathanzk/">linkedin.com/in/nathanzk</a></dd>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/NathanZK">github.com/NathanZK</a></dd>
+          <dt>Location</dt>
+          <dd>Addis Ababa, Ethiopia</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Nathan Kebede</p>
   </footer>
-
-  <!-- JavaScript -->
-  <script src="assets/js/minimal.js"></script>
 </body>
 </html>
