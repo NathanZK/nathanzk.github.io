@@ -16,9 +16,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap"></noscript>
   <!-- Raise v whenever minimal.css or minimal.js changes, so browsers do not pair a cached old file with a new page -->
-  <link rel="stylesheet" href="assets/css/minimal.css?v=3">
+  <link rel="stylesheet" href="assets/css/minimal.css?v=4">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <script src="assets/js/minimal.js?v=3" defer></script>
+  <script src="assets/js/minimal.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -189,14 +189,6 @@
             <h4>What makes two positions the same</h4>
             <div>
               <p>Everything depends on recognising a position when it comes back. ChessProbe compares four things: the pieces, the side to move, castling rights and the en passant square. Move counters are ignored, so different move orders that reach the same board count as one decision. A lost castling right makes it a different one.</p>
-              <figure class="fen">
-                <span class="field"><span class="value">rnbqkb1r/<wbr>pp2pppp/<wbr>3p1n2/<wbr>8/<wbr>3NP3/<wbr>2N5/<wbr>PPP2PPP/<wbr>R1BQKB1R</span> <span class="label">pieces</span></span>
-                <span class="field"><span class="value">b</span> <span class="label">side to move</span></span>
-                <span class="field"><span class="value">KQkq</span> <span class="label">castling</span></span>
-                <span class="field"><span class="value">-</span> <span class="label">en passant</span></span>
-                <span class="field"><span class="value"><s>2 5</s></span> <span class="label">move counters, ignored</span></span>
-                <figcaption>The practice position above, before the player moves.</figcaption>
-              </figure>
             </div>
           </div>
           <div class="row wide">

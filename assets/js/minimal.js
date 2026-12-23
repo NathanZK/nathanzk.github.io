@@ -1,142 +1,21 @@
-// Page enhancements. Without JS the demo figures and the static FEN figure stay as written.
-
-// Replay plain from-to moves. No castling, en passant or promotion occurs in these two lines.
-const chess = {
-  orders: [
-    {
-      name: 'Order A',
-      moves: 'e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3'.split(' '),
-      san: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3'.split(' '),
-      counters: ['0 1', '0 1', '0 2', '1 2', '0 3', '0 3', '0 4', '0 4', '1 5', '2 5'],
-    },
-    {
-      name: 'Order B',
-      moves: 'e2e4 c7c5 g1f3 d7d6 b1c3 g8f6 d2d4 c5d4 f3d4'.split(' '),
-      san: 'e4 c5 Nf3 d6 Nc3 Nf6 d4 cxd4 Nxd4'.split(' '),
-      counters: ['0 1', '0 1', '0 2', '1 2', '0 3', '1 3', '2 4', '0 4', '0 5', '0 5'],
-    },
-  ],
-  position(order, ply) {
-    const board = {};
-    [...'RNBQKBNR'].forEach((piece, i) => {
-      const file = 'abcdefgh'[i];
-      Object.assign(board, { [file + 1]: 'w' + piece, [file + 2]: 'wP', [file + 7]: 'bP', [file + 8]: 'b' + piece });
-    });
-    order.moves.slice(0, ply).forEach((move) => {
-      board[move.slice(2)] = board[move.slice(0, 2)];
-      delete board[move.slice(0, 2)];
-    });
-    const placement = [8, 7, 6, 5, 4, 3, 2, 1].map((rank) => [...'abcdefgh'].map((file) => {
-      const p = board[file + rank];
-      return !p ? '1' : p[0] === 'w' ? p[1] : p[1].toLowerCase();
-    }).join('').replace(/1+/g, (run) => run.length)).join('/');
-    return { board, fields: [placement, ply % 2 ? 'b' : 'w', 'KQkq', '-'], counters: order.counters[ply] };
-  },
-  same(ply) {
-    const [a, b] = chess.orders.map((order) => chess.position(order, ply).fields.join(' '));
-    return a === b;
-  },
-};
-
-function el(tag, attrs, ...children) {
-  const svg = ['svg', 'rect', 'use'].includes(tag);
-  const node = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-  Object.entries(attrs || {}).forEach(([key, value]) => node.setAttribute(key, value));
-  node.append(...children);
-  return node;
-}
-
-function button(text, onClick) {
-  const node = el('button', { type: 'button', class: 'btn' }, text);
-  node.addEventListener('click', onClick);
-  return node;
-}
-
-function boardFigure() {
-  const fallback = document.querySelector('.fen');
-  if (!fallback) return;
-  const last = chess.orders[0].moves.length;
-  const slider = el('input', { type: 'range', id: 'ply', min: 0, max: last, value: last });
-  const output = el('output', { for: 'ply' });
-  const previous = button('Previous', () => show(+slider.value - 1));
-  const next = button('Next', () => show(+slider.value + 1));
-  slider.addEventListener('input', () => show(+slider.value));
-
-  const sides = chess.orders.map((order) => {
-    const moves = order.san.map((san, i) => el('span', null, (i % 2 ? '' : i / 2 + 1 + '. ') + san));
-    const svg = el('svg', { viewBox: '0 0 360 360', role: 'img', class: 'board' });
-    const fen = el('p', { class: 'fields' });
-    const node = el('div', null,
-      el('p', { class: 'order' }, order.name),
-      el('p', { class: 'moves' }, ...moves.flatMap((move) => [move, ' '])),
-      svg, fen);
-    return { order, moves, svg, fen, node };
-  });
-  const result = el('p', { class: 'result', 'aria-live': 'polite' });
-
-  function draw(side, ply) {
-    const { board, fields, counters } = chess.position(side.order, ply);
-    const move = ply ? side.order.moves[ply - 1] : '';
-    const marked = [move.slice(0, 2), move.slice(2)];
-    const squares = [];
-    const pieces = [];
-    for (let r = 0; r < 8; r++) {
-      for (let f = 0; f < 8; f++) {
-        const name = 'abcdefgh'[f] + (r + 1);
-        const at = { x: f * 45, y: (7 - r) * 45, width: 45, height: 45 };
-        squares.push(el('rect', { ...at, fill: (f + r) % 2 ? '#d0e7d6' : '#417857' }));
-        if (marked.includes(name)) squares.push(el('rect', { ...at, class: 'last' }));
-        if (board[name]) pieces.push(el('use', { ...at, href: 'assets/chessprobe/pieces.svg#' + board[name] }));
-      }
-    }
-    side.svg.replaceChildren(...squares, ...pieces);
-    const where = ply ? `position after move ${ply} of ${last}, ${side.order.san[ply - 1]}` : 'starting position';
-    side.svg.setAttribute('aria-label', `${side.order.name}: ${where}`);
-    side.moves.forEach((node, i) => { node.className = i === ply - 1 ? 'current' : i >= ply ? 'ahead' : ''; });
-
-    const labels = ['pieces', 'side to move', 'castling', 'en passant', 'move counters, ignored'];
-    side.fen.replaceChildren(...[...fields, counters].flatMap((value, i) => {
-      let parts = [value];
-      if (i === 0) parts = value.split('/').flatMap((rank, n) => (n ? ['/', el('wbr'), rank] : [rank]));
-      if (i === 4) parts = [el('s', null, value)];
-      const field = el('span', { class: 'field' },
-        el('span', { class: 'value' }, ...parts), ' ',
-        el('span', { class: 'label' }, labels[i]));
-      return [field, ' '];
-    }));
-  }
-
-  function show(ply) {
-    ply = Math.min(last, Math.max(0, ply));
-    slider.value = ply;
-    output.textContent = `${ply} of ${last}`;
-    previous.setAttribute('aria-disabled', ply === 0);
-    next.setAttribute('aria-disabled', ply === last);
-    sides.forEach((side) => draw(side, ply));
-    const same = chess.same(ply);
-    result.textContent = same ? 'Same position' : 'Different positions';
-    result.classList.toggle('same', same);
-  }
-
-  fallback.hidden = true;
-  fallback.closest('.row').append(el('figure', { class: 'sim boards' },
-    el('div', { class: 'controls' }, el('label', { for: 'ply' }, 'Move'), slider, output, previous, next),
-    result,
-    el('div', { class: 'pair' }, ...sides.map((side) => side.node)),
-    el('figcaption', null, 'The two move orders end in the same position. Only their move counters differ, and ChessProbe ignores those.')));
-  show(last);
-}
-
-// Upgrades the four stacked demo figures to ARIA tabs.
+// Upgrades the four stacked demo figures to ARIA tabs; without JS they all stay visible.
 function demoTabs() {
   const demo = document.querySelector('.demo');
   if (!demo) return;
   const panels = [...demo.querySelectorAll('.step')];
-  const list = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'ChessProbe walkthrough' });
+  const list = document.createElement('div');
+  list.className = 'tabs';
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', 'ChessProbe walkthrough');
 
   const tabs = panels.map((panel, i) => {
     const name = panel.querySelector('.step-name');
-    const tab = el('button', { type: 'button', id: 'tab-' + panel.id, role: 'tab', 'aria-controls': panel.id }, name.textContent);
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.id = 'tab-' + panel.id;
+    tab.textContent = name.textContent;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
     tab.addEventListener('click', () => select(i));
     name.hidden = true;
     panel.setAttribute('role', 'tabpanel');
@@ -172,7 +51,4 @@ function demoTabs() {
   select(0);
 }
 
-if (typeof document !== 'undefined') {
-  demoTabs();
-  boardFigure();
-}
+demoTabs();
