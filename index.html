@@ -243,6 +243,13 @@
             </div>
           </div>
           <div class="row wide">
+            <h4>The same test, 3.9 times the requests</h4>
+            <div>
+              <p>In April 2026 I ran one load test before and after tuning: 10 virtual users sending, receiving and acknowledging messages for three minutes, against one small cloud server. Requests handled rose from 8,532 to 33,624, about 3.9 times as many, with no HTTP failures.</p>
+              <p>In between I fixed a metrics leak, reduced logging and set a fixed pool of six database connections. Java was also upgraded, which may account for some of the gain. These are single runs, so they describe this test and not every workload. <a href="https://github.com/NathanZK/simple-mq/blob/main/PERFORMANCE.md">Test results</a></p>
+            </div>
+          </div>
+          <div class="row wide">
             <h4>An outage nobody noticed</h4>
             <div>
               <p>In April 2026 the server ran out of memory and the kernel killed the service. It took about two days to notice, because no alerts were set up. Memory is now capped, and a check that runs every five minutes raises an alert when it fails.</p>
