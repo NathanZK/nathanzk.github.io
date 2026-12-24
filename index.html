@@ -139,7 +139,7 @@
           <h3>ChessProbe</h3>
           <p class="lede">Most chess analysis explains what went wrong in one game. ChessProbe looks for what keeps going wrong across all of them.</p>
           <p>One blunder may be an accident. The same weak decision in the twentieth game is a habit. ChessProbe imports a player's Chess.com history, finds the positions they keep reaching, uses Stockfish to measure what their own moves cost there, and turns the costliest into practice.</p>
-          <p class="built">Built with Kotlin, Spring Boot, PostgreSQL, Stockfish, Next.js and TypeScript. <span class="links"><a href="https://github.com/NathanZK/ChessProbe">Source on GitHub</a></span></p>
+          <p class="built">Built with Kotlin, Spring Boot, PostgreSQL, Stockfish, Next.js and TypeScript. <span class="links"><a href="https://nathanzk.github.io/ChessProbe/demo/">Try the demo</a> · <a href="https://nathanzk.github.io/ChessProbe/#download">Download the preview</a> · <a href="https://github.com/NathanZK/ChessProbe">Source on GitHub</a></span></p>
 
           <div class="demo wide">
             <div class="step" id="step-practise">
@@ -218,7 +218,8 @@
           <div class="row wide">
             <h4>Where it stands</h4>
             <div>
-              <p>ChessProbe is a working MVP. It reads games from Chess.com only and is built for desktop screens. Queued analysis is held in memory, so a restart drops it. Evaluation loss is also not the same as weakness: a deliberate gambit can look like a bad habit, and that problem is still open.</p>
+              <p>ChessProbe is a working MVP. The demo runs in the browser on made-up games and recorded results. The desktop app is an early preview for macOS on Apple silicon, Windows and Linux. It is not code-signed, so the system warns when it is first opened.</p>
+              <p>ChessProbe reads games from Chess.com only and is built for desktop screens. Queued analysis is held in memory, so a restart drops it. Evaluation loss is also not the same as weakness: a deliberate gambit can look like a bad habit, and that problem is still open.</p>
             </div>
           </div>
         </article>
